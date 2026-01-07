@@ -18,6 +18,7 @@ async def cmd_start(message: Message) -> None:
         "/restart &lt;name&gt; - перезапуск сервиса\n"
         "/alerts [N] - последние N алертов\n"
         "/ping - проверка сети\n"
+        "/speedtest - тест скорости интернета\n"
         "/help - справка",
         parse_mode="HTML",
     )
@@ -36,7 +37,8 @@ async def cmd_help(message: Message) -> None:
         "/services - статус сервисов\n"
         "/restart nginx - перезапуск сервиса\n"
         "/alerts 5 - последние 5 алертов\n"
-        "/ping - проверка внешних хостов",
+        "/ping - проверка внешних хостов\n"
+        "/speedtest - тест скорости интернета",
         parse_mode="HTML",
     )
 

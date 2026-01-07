@@ -4,6 +4,7 @@ from aiogram.types import Message
 from ...database.repository import AlertRepository
 from ...config import get_settings
 from ...monitors.network import NetworkMonitor
+from ...monitors.speedtest import SpeedTestMonitor
 
 router = Router()
 
@@ -65,3 +66,19 @@ async def cmd_ping(message: Message) -> None:
                 lines.append(f"• {iface['name']}: {', '.join(addrs)}")
 
     await message.answer("\n".join(lines), parse_mode="HTML")
+
+
+@router.message(Command("speedtest"))
+async def cmd_speedtest(message: Message) -> None:
+    msg = await message.answer(
+        "🚀 <b>Запускаю speedtest...</b>\n\n"
+        "⏳ Это может занять 20-40 секунд",
+        parse_mode="HTML",
+    )
+
+    result = await SpeedTestMonitor.run()
+
+    await msg.edit_text(
+        f"🚀 <b>Speedtest результаты</b>\n\n{result.format()}",
+        parse_mode="HTML",
+    )
