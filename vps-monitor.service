@@ -1,0 +1,24 @@
+[Unit]
+Description=VPS Monitor Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=user420
+WorkingDirectory=/home/user420/telegram_vps_monitor
+ExecStart=/home/user420/.local/bin/uv run python -m vps_monitor
+Restart=always
+RestartSec=10
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/user420/telegram_vps_monitor
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

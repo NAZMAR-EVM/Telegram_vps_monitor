@@ -1,0 +1,19 @@
+[project]
+name = "vps-monitor"
+version = "0.1.0"
+description = "Telegram bot for VPS monitoring with systemd integration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.4.0",
+    "psutil>=5.9.0",
+    "pydantic-settings>=2.0.0",
+    "aiosqlite>=0.19.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vps_monitor"]
